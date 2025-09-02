@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapFly - Photo Editor</title>
+    <link rel="stylesheet" href="styles-new.css">
+</head>
+<body>
+    <!-- Intro Animation Screen -->
+    <div class="intro-screen" id="introScreen">
+        <button class="close-app-btn" id="closeAppBtn" title="Close App">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <div class="intro-background">
+            <div class="intro-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+        
+        <div class="intro-content">
+            <div class="intro-logo">
+                <div class="logo-icon">
+                    <div class="camera-body">
+                        <div class="camera-lens">
+                            <div class="lens-inner"></div>
+                            <div class="lens-shine"></div>
+                        </div>
+                        <div class="camera-flash"></div>
+                    </div>
+                </div>
+                <div class="intro-text">
+                    <h1 class="intro-title">SnapFly</h1>
+                    <p class="intro-tagline">Transform • Enhance • Create</p>
+                </div>
+            </div>
+            
+            <div class="intro-loader">
+                <div class="loader-bar">
+                    <div class="loader-fill"></div>
+                </div>
+                <p class="loading-text">Loading your creative workspace...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainApp">
+        <button class="close-app-btn main-close-btn" id="mainCloseBtn" title="Close App">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <header class="header">
+            <div class="logo">
+                <h1>SnapFly</h1>
+                <span class="tagline">Simple Photo Processing</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section" id="uploadSection">
+                <div class="hero-section">
+                    <div class="hero-badge">
+                        <span class="badge-icon">⚡</span>
+                        <span>AI-Powered Photo Enhancement</span>
+                    </div>
+                    <h2 class="hero-title">Transform Your Photos with Professional Effects</h2>
+                    <p class="hero-subtitle">Upload your images and apply HDR merge, color correction, and twilight effects with just a few clicks</p>
+                </div>
+                
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <div class="upload-icon-container">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <div class="upload-glow"></div>
+                        </div>
+                        <h3>Drop your photos here</h3>
+                        <p>or <button class="browse-btn" id="browseBtn">Choose Files</button></p>
+                        <div class="supported-formats">
+                            <span class="format-badge">JPG</span>
+                            <span class="format-badge">PNG</span>
+                            <span class="format-badge">TIFF</span>
+                        </div>
+                    </div>
+                </div>
+                <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+            </div>
+
+            <div class="processing-section" id="processingSection" style="display: none;">
+                <div class="section-header">
+                    <button class="back-btn" id="backBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Back to Upload</span>
+                    </button>
+                    <div class="section-title">
+                        <h2>Customize Your Photos</h2>
+                        <p>Select effects and choose export location</p>
+                    </div>
+                </div>
+
+                <div class="processing-content">
+                    <div class="image-preview-section">
+                        <h3 class="preview-title">
+                            <span class="title-icon">📸</span>
+                            Selected Images
+                            <span class="image-count" id="imageCount">0 images</span>
+                        </h3>
+                        <div class="preview-container" id="previewContainer">
+                            <!-- Images will be displayed here -->
+                        </div>
+                    </div>
+
+                    <div class="controls-panel">
+                        <div class="control-group">
+                            <h3>Processing Options</h3>
+                            <div class="checkbox-group">
+                                <label class="effect-option">
+                                    <input type="checkbox" id="hdrMerge" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-icon">⚡</span>
+                                            <span class="option-title">HDR Merge</span>
+                                        </div>
+                                        <span class="option-description">Enhances dynamic range and detail</span>
+                                    </div>
+                                </label>
+                                <label class="effect-option">
+                                    <input type="checkbox" id="colorCorrection" checked>
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-icon">🎨</span>
+                                            <span class="option-title">Color Correction</span>
+                                        </div>
+                                        <span class="option-description">Improves contrast and saturation</span>
+                                    </div>
+                                </label>
+                                <label class="effect-option">
+                                    <input type="checkbox" id="twilightEffect">
+                                    <div class="option-content">
+                                        <div class="option-header">
+                                            <span class="option-icon">🌅</span>
+                                            <span class="option-title">Twilight Effect</span>
+                                        </div>
+                                        <span class="option-description">Adds warm golden hour tones</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="export-section">
+                            <h3 class="export-title">
+                                <span class="title-icon">📁</span>
+                                Export Settings
+                            </h3>
+                            <div class="export-path" id="exportPath">
+                                <div class="export-info">
+                                    <span class="path-label">Save to:</span>
+                                    <span class="path-value">Not selected</span>
+                                </div>
+                                <button class="select-folder-btn" id="selectFolderBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    Choose Folder
+                                </button>
+                            </div>
+                            <button class="process-btn" id="processBtn" disabled>
+                                <span class="btn-icon">✨</span>
+                                <span>Process Images</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-container">
+                    <h3>Processing Images...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0% complete</div>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h3>Processing Complete!</h3>
+                <div class="results-info" id="resultsInfo">
+                    <!-- Results will be displayed here -->
+                </div>
+                <button class="new-batch-btn" id="newBatchBtn">Process New Batch</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
